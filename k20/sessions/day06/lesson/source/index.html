@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      img {
+        max-width: 100%; /* KHÔNG có sẵn */
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      srcset="
+        https://picsum.photos/320/300   320w,
+        https://picsum.photos/768/300   768w,
+        https://picsum.photos/1200/300 1200w
+      "
+      sizes="(max-width: 600px) 320px, (max-width: 1200px) 768px, 1200px"
+      alt="Ảnh responsive"
+    />
+
+    <!-- Lấy ảnh kích thước 588px -->
+  </body>
+</html>
