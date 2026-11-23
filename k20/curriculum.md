@@ -1,7 +1,3 @@
-# Lộ trình lớp k20
-
-Nguồn: `/Users/vuquocdung/f8/live-classes/lesson-materials/roadmap.md`. Đây là lộ trình chung hiện có, chưa xác nhận phân bổ theo buổi cho lớp. Không dùng danh sách dưới đây làm bằng chứng đã dạy.
-
 # Roadmap
 
 ## Module 1: Định hướng và nền tảng Web
