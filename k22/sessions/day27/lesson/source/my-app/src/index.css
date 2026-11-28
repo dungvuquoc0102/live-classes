@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-nav-item-hover: #f1f1f1;
+  --color-fg-nav-item: #b8b8b8;
+  --color-bg-layout: #f4f4f4;
+  --color-border-feed: #d9d9d9;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-layout);
+  }
+}
