@@ -1,6 +1,6 @@
 # Buổi 49: Node.js cơ bản và nhập môn Express
 
-> Thực tế dạy trên lớp (29/11/2026): đến phần ghi chép thư viện File System; HTTP và URL chưa dạy. Bài tập bao gồm cả các phần này, học viên tự đọc.
+> Thực tế dạy trên lớp (29/11/2026): đến phần ghi chép thư viện File System; URL và HTTP chưa dạy. Bài tập gồm đến hết phần URL và HTTP server thuần (học viên tự đọc hai phần này), không gồm Express.
 
 ## Chạy JavaScript bằng Node.js
 
