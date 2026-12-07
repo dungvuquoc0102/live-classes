@@ -1,0 +1,20 @@
+{
+  "name": "neon-products",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
+    "dev:drizzle": "node --watch --env-file=.env src/server-drizzle.js",
+    "db:setup": "node --env-file=.env src/run-sql.js src/setup.sql",
+    "db:push": "node --env-file=.env node_modules/drizzle-kit/bin.cjs push"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}
