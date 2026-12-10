@@ -1,0 +1,40 @@
+import "dotenv/config";
+import express from "express";
+import router from "./router/product.route.js";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", async (req, res) => {
+  // Thêm
+  // const { rows } = await pool.query(
+  //   `INSERT INTO products (name, price) VALUES ('${"Product 2', 200); DROP DATABASE my-sql; "}', ${200}) RETURNING *`,
+  // );
+  // const { rows } = await pool.query(
+  //   `INSERT INTO products (name, price) VALUES ($1, $2) RETURNING *`,
+  //   ["Product 2", 200],
+  // );
+
+  // Đọc
+  // const { rows } = await pool.query("SELECT * FROM products");
+
+  // Cập nhật
+  // const { rows } = await pool.query(
+  //   "UPDATE products SET price = $1 WHERE id = $2 RETURNING *",
+  //   [150, 1],
+  // );
+
+  // Xóa
+  // const { rows } = await pool.query(
+  //   "DELETE FROM products WHERE id = $1 RETURNING *",
+  //   [1],
+  // );
+  res.send("<h1>Hello World</h1>\n");
+});
+
+app.use("/products", router);
+
+app.listen(8080, () => {
+  console.log("Server is running on http://localhost:8080");
+});
