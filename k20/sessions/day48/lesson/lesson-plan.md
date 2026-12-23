@@ -26,7 +26,9 @@ export type Invoice = {
   status: "pending" | "paid";
 };
 
-export async function fetchInvoiceById(id: string): Promise<Invoice | undefined> {
+export async function fetchInvoiceById(
+  id: string,
+): Promise<Invoice | undefined> {
   const data =
     await sql`SELECT id, customer_id, amount, status FROM invoices WHERE id = ${id};`;
   return data[0] as Invoice | undefined;
@@ -34,7 +36,11 @@ export async function fetchInvoiceById(id: string): Promise<Invoice | undefined>
 
 export async function updateInvoiceById(
   id: string,
-  { customerId, amount, status }: { customerId: string; amount: number; status: "pending" | "paid" },
+  {
+    customerId,
+    amount,
+    status,
+  }: { customerId: string; amount: number; status: "pending" | "paid" },
 ) {
   await sql`
     UPDATE invoices
@@ -64,9 +70,7 @@ import { revalidatePath } from "next/cache";
 const FormSchema = z.object({
   id: z.string(),
   customerId: z.string({ error: "Vui lòng chọn khách hàng." }),
-  amount: z.coerce
-    .number()
-    .positive({ error: "Số tiền phải lớn hơn 0." }),
+  amount: z.coerce.number().positive({ error: "Số tiền phải lớn hơn 0." }),
   status: z.enum(["pending", "paid"], {
     error: "Vui lòng chọn trạng thái hóa đơn.",
   }),
@@ -168,7 +172,11 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
   return (
     <div>
       <h1 className="text-2xl">Sửa hóa đơn</h1>
-      <InvoiceForm customers={customers} invoice={invoice} action={updateInvoiceWithId} />
+      <InvoiceForm
+        customers={customers}
+        invoice={invoice}
+        action={updateInvoiceWithId}
+      />
     </div>
   );
 }
@@ -256,7 +264,10 @@ export default async function InvoiceList({
               <td className="flex gap-2">
                 <Link href={`/dashboard/invoices/${invoice.id}/edit`}>Sửa</Link>
                 <form action={deleteInvoiceWithId}>
-                  <button type="submit" aria-label={`Xóa hóa đơn của ${invoice.name}`}>
+                  <button
+                    type="submit"
+                    aria-label={`Xóa hóa đơn của ${invoice.name}`}
+                  >
                     Xóa
                   </button>
                 </form>
@@ -304,13 +315,19 @@ export default function InvoiceForm({
 }: {
   customers: Customer[];
   invoice?: Invoice;
-  action: (state: InvoiceFormState, formData: FormData) => Promise<InvoiceFormState>;
+  action: (
+    state: InvoiceFormState,
+    formData: FormData,
+  ) => Promise<InvoiceFormState>;
 }) {
   const initialState: InvoiceFormState = { message: null, errors: {} };
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
-    <form action={formAction} className="flex flex-col gap-2 border p-2 rounded-md max-w-100">
+    <form
+      action={formAction}
+      className="flex flex-col gap-2 border p-2 rounded-md max-w-100"
+    >
       <label htmlFor="customerId">Khách hàng</label>
       <select
         id="customerId"
@@ -364,7 +381,12 @@ export default function InvoiceForm({
           Chưa thanh toán
         </label>
         <label>
-          <input type="radio" name="status" value="paid" defaultChecked={invoice?.status === "paid"} />{" "}
+          <input
+            type="radio"
+            name="status"
+            value="paid"
+            defaultChecked={invoice?.status === "paid"}
+          />{" "}
           Đã thanh toán
         </label>
       </fieldset>
@@ -378,7 +400,11 @@ export default function InvoiceForm({
 
       {state.message && <p role="alert">{state.message}</p>}
 
-      <button className="px-3 py-1 bg-blue-400 rounded-md disabled:opacity-60" type="submit" disabled={pending}>
+      <button
+        className="px-3 py-1 bg-blue-400 rounded-md disabled:opacity-60"
+        type="submit"
+        disabled={pending}
+      >
         {pending ? "Đang lưu..." : invoice ? "Lưu thay đổi" : "Tạo hóa đơn"}
       </button>
     </form>
@@ -454,7 +480,9 @@ export async function encrypt(payload: SessionPayload) {
 
 export async function decrypt(session: string | undefined = "") {
   try {
-    const { payload } = await jwtVerify(session, encodedKey, { algorithms: ["HS256"] });
+    const { payload } = await jwtVerify(session, encodedKey, {
+      algorithms: ["HS256"],
+    });
     return payload as { userId: string };
   } catch {
     return null;
@@ -506,7 +534,8 @@ export async function signInAction(
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  const [user] = await sqlForAuth`SELECT id, password FROM users WHERE email = ${email};`;
+  const [user] =
+    await sqlForAuth`SELECT id, password FROM users WHERE email = ${email};`;
   if (!user) return { message: "Email hoặc mật khẩu không đúng." };
 
   const passwordsMatch = await bcrypt.compare(password, user.password);
@@ -542,7 +571,13 @@ export default function LoginForm() {
       <input id="email" name="email" type="email" required />
 
       <label htmlFor="password">Mật khẩu</label>
-      <input id="password" name="password" type="password" required minLength={6} />
+      <input
+        id="password"
+        name="password"
+        type="password"
+        required
+        minLength={6}
+      />
 
       {state?.message && <p role="alert">{state.message}</p>}
 
@@ -580,7 +615,9 @@ const publicRoutes = ["/login"];
 
 export default async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
-  const isProtectedRoute = protectedRoutes.some((route) => path.startsWith(route));
+  const isProtectedRoute = protectedRoutes.some((route) =>
+    path.startsWith(route),
+  );
   const isPublicRoute = publicRoutes.includes(path);
 
   const cookie = (await cookies()).get("session")?.value;
@@ -668,10 +705,10 @@ Trình duyệt chạy JS trong tab, có `window`/DOM. Node.js chạy JS ngoài t
 
 Hai hệ thống module cùng tồn tại trong Node.js:
 
-| | CommonJS (mặc định cũ) | ES Modules (chuẩn hiện đại, đã dùng từ React/Next.js) |
-| --- | --- | --- |
-| Export | `module.exports = {...}` | `export function ...` |
-| Import | `const x = require("./x")` | `import { x } from "./x.js"` |
+|          | CommonJS (mặc định cũ)     | ES Modules (chuẩn hiện đại, đã dùng từ React/Next.js)     |
+| -------- | -------------------------- | --------------------------------------------------------- |
+| Export   | `module.exports = {...}`   | `export function ...`                                     |
+| Import   | `const x = require("./x")` | `import { x } from "./x.js"`                              |
 | Bật bằng | mặc định, hoặc đuôi `.cjs` | `"type": "module"` trong `package.json`, hoặc đuôi `.mjs` |
 
 `npm`/`pnpm`/`yarn` quản lý package qua `package.json`: khai báo tên, scripts, dependencies. Cài một package thêm dòng vào `dependencies`, tạo/cập nhật `node_modules/` và file lock (`package-lock.json` với npm, `pnpm-lock.yaml` với pnpm - buổi 47 đã dùng `pnpm add zod` cho `my-app-2`) để máy khác cài lại đúng y phiên bản.

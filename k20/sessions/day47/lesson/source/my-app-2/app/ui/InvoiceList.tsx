@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fetchInvoices } from "../data";
 
 export default async function InvoiceList({
@@ -20,7 +21,11 @@ export default async function InvoiceList({
       <tbody>
         {data.map((invoice) => (
           <tr key={invoice.id}>
-            <td>{invoice.id}</td>
+            <td className="text-blue-400">
+              <Link href={`/dashboard/invoices/${invoice.id}/edit`}>
+                {invoice.id}
+              </Link>
+            </td>
             <td>{invoice.name}</td>
             <td>{invoice.amount}</td>
             <td>{invoice.status}</td>

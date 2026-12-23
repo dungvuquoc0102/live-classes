@@ -1,8 +1,5 @@
 # Day 51: PostgreSQL trên Neon, SQL cơ bản
 
-DB và DBMS
-Database và Database Management System
-
 ## Cơ sở dữ liệu quan hệ và PostgreSQL
 
 ### Lý thuyết
@@ -122,51 +119,3 @@ Lưu ý: `DROP TABLE` ở đầu file xóa bảng cũ nếu có; chỉ dùng tro
 ### Áp dụng thực tế
 
 Màn hình danh sách sản phẩm có ô tìm kiếm và sắp xếp theo giá chính là `WHERE ... ILIKE` cộng `ORDER BY`; nút "Xem thêm" là `LIMIT`. Muốn dùng thật còn cần phân trang đầy đủ (`OFFSET`), chỉ mục (index) cho bảng lớn, và bảng liên quan như danh mục; các phần này thuộc buổi sau về quan hệ và truy vấn nâng cao.
-
-## Kết nối Node.js với PostgreSQL bằng `pg`
-
-### Lý thuyết
-
-`pg` (node-postgres) là driver: thư viện biết nói giao thức PostgreSQL để Node gửi SQL và nhận kết quả. `new pg.Pool({ connectionString })` tạo một **pool** (bể kết nối): mở sẵn vài kết nối tái sử dụng thay vì mở kết nối mới cho từng request, vì mở kết nối là việc chậm.
-
-`pool.query(sql, values)` trả về một Promise (dùng `await`), kết quả có `rows` (mảng object, mỗi object là một dòng) và `rowCount` (số dòng bị tác động hoặc trả về). Dữ liệu từ người dùng **không bao giờ** được nối chuỗi vào SQL. Dùng chỗ trống `$1`, `$2` và truyền giá trị ở tham số thứ hai; driver gửi SQL và giá trị tách riêng nên người dùng không thể chèn thêm lệnh. Tấn công chèn lệnh gọi là SQL injection.
-
-### Thực hành
-
-File `src/db.js`:
-
-```js
-import pg from "pg";
-
-if (!process.env.DATABASE_URL) {
-  throw new Error("Thiếu DATABASE_URL trong file .env");
-}
-
-export const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-});
-```
-
-Nạp bảng và dữ liệu mẫu lên Neon bằng script của demo, sau đó thử truy vấn:
-
-```bash
-npm run db:setup
-node --env-file=.env -e "import('./src/db.js').then(async ({pool}) => { const r = await pool.query('SELECT * FROM products WHERE id = \$1', [1]); console.log(r.rows, r.rowCount); await pool.end(); })"
-```
-
-Kết quả mong đợi: in ra mảng một sản phẩm `Bàn phím` và `rowCount` bằng 1. Đổi `1` thành `999` để thấy `rows` rỗng, `rowCount` bằng 0: đó là cơ sở để trả `404`.
-
-Cho lớp so sánh hai cách viết với đầu vào `' OR 1=1 --`:
-
-```js
-// SAI: nối chuỗi, đầu vào độc hại thành một phần của câu lệnh
-pool.query(`SELECT * FROM products WHERE name = '${name}'`);
-// ĐÚNG: tham số hóa, đầu vào luôn chỉ là một giá trị
-pool.query("SELECT * FROM products WHERE name = $1", [name]);
-```
-
-Chỉ minh họa cách SAI bằng lời hoặc ghi lên bảng, không chạy trên database dùng chung.
-
-### Áp dụng thực tế
-
-Mọi backend dùng database đều có một file tạo pool dùng chung như `db.js`, rồi các route import vào. Trong ví dụ, chuỗi kết nối lấy từ biến môi trường nạp bằng `node --env-file=.env`, đúng cách sản phẩm thật cấu hình trên server deploy. Giới hạn: demo chưa xử lý mất kết nối, chưa đặt giới hạn số kết nối cho pool, và chưa có migration quản lý thay đổi cấu trúc bảng (phần Drizzle bên dưới giải quyết ý cuối).

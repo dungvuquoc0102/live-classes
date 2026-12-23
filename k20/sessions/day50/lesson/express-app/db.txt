@@ -1,0 +1,16 @@
+Bảng sản phẩm
+Sản phẩm 1
+Tên sản phẩm: iPhone 18 Pro Max
+Giá: 
+
+Bảng Order
+Order: 1
+Người mua hàng: 1
+
+
+Bảng Customer
+
+Id: 2
+Tên: Nguyễn Văn B
+
+

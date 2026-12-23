@@ -1,13 +1,10 @@
 import express from "express";
+import router from "./router.js";
 
 const app = express();
 
-let products = [
-  { id: 1, name: "Product 1", price: 100 },
-  { id: 2, name: "Product 2", price: 200 },
-];
-
 app.use(express.json());
+app.use(express.static("public"));
 // app.use((req, res, next) => {
 //   req.abc = "Hello World";
 //   res.send(`<h1>Hello World</h1>`);
@@ -18,32 +15,15 @@ app.get("/", (req, res) => {
   res.send("<h1>Hello World</h1>\n");
 });
 
-app.get("/products", (req, res) => {
-  const name = req.query.name;
-  if (name) {
-    const filteredProducts = products.filter((p) =>
-      p.name.toLowerCase().includes(name.toLowerCase()),
-    );
-    res.json(filteredProducts);
-    return;
-  }
-  res.json(products);
+app.use("/products", router);
+
+app.use((req, res) => {
+  res.status(404).send("Not Found");
 });
 
-app.get("/products/:id", (req, res) => {
-  console.log(req.params.id);
-  const product = products.find((p) => p.id === Number(req.params.id));
-  res.json(product);
-});
-
-app.post("/products", (req, res) => {
-  products.push(req.body);
-  res.status(201).json(products);
-});
-
-app.delete("/products/:id", (req, res) => {
-  products = products.filter((p) => p.id !== Number(req.params.id));
-  res.status(204).end();
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send("Something broke!");
 });
 
 app.listen(8080, () => {

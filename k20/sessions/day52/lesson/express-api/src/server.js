@@ -1,6 +1,14 @@
 import "dotenv/config";
 import express from "express";
 import router from "./router/product.route.js";
+import bcrypt from "bcrypt";
+import md5 from "md5";
+
+console.log(await bcrypt.hash("123456", 10));
+console.log(await bcrypt.hash("123456", 10));
+
+console.log(md5("123456"));
+console.log(md5("123456"));
 
 const app = express();
 

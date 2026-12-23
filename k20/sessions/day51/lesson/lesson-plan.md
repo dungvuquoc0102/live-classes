@@ -1,8 +1,5 @@
 # Day 51: PostgreSQL trên Neon, SQL cơ bản và Drizzle ORM
 
-DB và DBMS
-Database và Database Management System
-
 ## Cơ sở dữ liệu quan hệ và PostgreSQL
 
 ### Lý thuyết

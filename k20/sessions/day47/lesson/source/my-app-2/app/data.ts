@@ -33,9 +33,7 @@ export async function makeInvoice({
   status: "pending" | "paid";
   date: string;
 }) {
-  const data =
-    await sql`INSERT INTO invoices (customer_id, amount, status, date) VALUES (${customerId}, ${amount}, ${status}, ${date})`;
-  return data;
+  await sql`INSERT INTO invoices (customer_id, amount, status, date) VALUES (${customerId}, ${amount}, ${status}, ${date})`;
 }
 
 export async function fetchCustomers() {

@@ -1,1 +1,0 @@
-ALTER TABLE "products2" DROP COLUMN "stock";
