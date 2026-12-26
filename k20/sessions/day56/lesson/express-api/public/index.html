@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auth demo</title>
+  </head>
+  <body>
+    <h1>Auth demo</h1>
+    <p id="msg"></p>
+
+    <form id="auth-form">
+      <input
+        id="email"
+        type="email"
+        placeholder="Email"
+        value="dung@gmail.com"
+        required
+      />
+      <input
+        id="password"
+        type="password"
+        placeholder="Mật khẩu"
+        value="123456"
+        required
+      />
+      <button type="submit">Đăng nhập</button>
+      <button type="button" id="register">Đăng ký</button>
+    </form>
+
+    <section id="user-box" hidden>
+      <p>Xin chào <b id="user-email"></b> (<span id="user-role"></span>)</p>
+      <button id="reload-me">Gọi lại /auth/me</button>
+      <button id="logout">Đăng xuất</button>
+      <h2>Sản phẩm</h2>
+      <ul id="products"></ul>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
