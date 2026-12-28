@@ -119,7 +119,7 @@ router.post("/forgot-password", validate(forgotSchema), async (req, res) => {
 
   if (user) {
     const token = randomBytes(32).toString("hex");
-    await db.delete(resetTokens).where(eq(resetTokens.id, user.id));
+    await db.delete(resetTokens).where(eq(resetTokens.userId, user.id));
     await db.insert(resetTokens).values({
       userId: user.id,
       tokenHash: hashToken(token),
